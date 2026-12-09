@@ -14,14 +14,14 @@ args = parser.parse_args()
 
 line_number = 1
 
-def number_lines(lines, line_number, include_blank_lines):
+def number_lines(lines, line_number, number_nonblank):
     # print(lines, "lines")
     numbered_lines = []
 
 
     for line in lines:
 
-        if include_blank_lines or line != "\n":
+        if not number_nonblank or line != "\n":
             numbered_line = str(line_number).rjust(6) + "\t" + line
             numbered_lines.append(numbered_line)
             line_number += 1
@@ -36,10 +36,9 @@ for path in args.paths:
         lines = file.readlines()
 
         
-        if args.number_nonblank :
-            lines, line_number = number_lines(lines, line_number, False)
-        elif args.number :
-            lines, line_number = number_lines(lines, line_number, True)
+        if args.number_nonblank or args.number :
+            lines, line_number = number_lines(lines, line_number, args.number_nonblank)
+        
 
         output = "".join(lines)
         sys.stdout.write(output)
